@@ -1,0 +1,25 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+```sjs
+var fields = context.Local.Type.Fields || [];
+var interfaceLines = [];
+_.each(fields, function(f) {
+    interfaceLines.push("  " + f.Name + ": " + f.TSType + ";");
+});
+render("export interface " + context.Local.Type.Name + "Data {");
+render(interfaceLines.join("\n"));
+render("}");
+sjs```
+
+export class {{$className}} {
+  private data: {{.Local.Type.Name}}Data;
+
+  constructor(data: {{.Local.Type.Name}}Data) {
+    this.data = data;
+  }
+
+  toJSON(): string {
+    return JSON.stringify(this.data);
+  }
+}

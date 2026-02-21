@@ -7,16 +7,16 @@
 		<string>gojs</string>
 	</array>
 	<key>name</key>
-	<string>GoTPL: js</string>
+	<string>GoTPL: JavaScript</string>
 	<key>patterns</key>
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.js</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.js</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

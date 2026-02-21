@@ -1,0 +1,36 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+package {{.Global.Config.PackageName}}.models;
+
+```sjs
+var fields = context.Local.Type.Fields || [];
+render("public enum " + context.Local.Type.Name + "Field {");
+var entries = [];
+_.each(fields, function(f) {
+    entries.push('    ' + f.Name.toUpperCase() + '("' + f.JSONName + '")');
+});
+render(entries.join(",\n") + ";");
+render("");
+render("    private final String jsonName;");
+render("    " + context.Local.Type.Name + "Field(String jsonName) { this.jsonName = jsonName; }");
+render("    public String getJsonName() { return jsonName; }");
+render("}");
+sjs```
+
+public class {{$className}}Builder {
+    {{range .Local.Type.Fields}}
+    private {{sanitizeType .Type false false .OutputLocation}} {{lower .Name}};
+    {{- end}}
+
+    {{range .Local.Type.Fields}}
+    public {{$className}}Builder with{{sanitizeClassName .Name}}({{sanitizeType .Type false false .OutputLocation}} value) {
+        this.{{lower .Name}} = value;
+        return this;
+    }
+    {{end}}
+
+    public {{$className}} build() {
+        return new {{$className}}({{range $i, $f := .Local.Type.Fields}}{{if $i}}, {{end}}{{lower $f.Name}}{{end}});
+    }
+}

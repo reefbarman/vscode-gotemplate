@@ -7,16 +7,16 @@
 		<string>godockerfile</string>
 	</array>
 	<key>name</key>
-	<string>GoTPL: dockerfile</string>
+	<string>GoTPL: Dockerfile</string>
 	<key>patterns</key>
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.dockerfile</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.dockerfile</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

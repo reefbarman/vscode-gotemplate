@@ -1,0 +1,30 @@
+{{- recurse 1 -}}
+{{- $typeName := sanitizeClassName .Local.Type.Name -}}
+{{- addImport "context" -}}
+{{- addImport "fmt" -}}
+{{- addImport "net/http" -}}
+package {{.Global.Config.PackageName}}
+
+{{genImports}}
+
+type {{$typeName}} struct {
+	baseURL    string
+	httpClient *http.Client
+}
+
+func New{{$typeName}}(baseURL string) *{{$typeName}} {
+	return &{{$typeName}}{
+		baseURL:    baseURL,
+		httpClient: &http.Client{},
+	}
+}
+
+func (s *{{$typeName}}) List(ctx context.Context, page int, limit int) ([]byte, error) {
+	url := fmt.Sprintf("%s/items?page=%d&limit=%d", s.baseURL, page, limit)
+	resp, err := s.httpClient.Get(url)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	return nil, nil
+}

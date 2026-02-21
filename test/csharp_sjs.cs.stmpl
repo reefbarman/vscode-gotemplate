@@ -1,0 +1,35 @@
+{{- recurse 1 -}}
+{{- $namespace := getScopeNamespace "models" -}}
+
+#nullable enable
+namespace {{$namespace}}
+{
+    using System;
+
+```sjs
+var fields = context.Local.Type.Fields || [];
+var className = context.Local.Type.Name;
+
+render("    public enum " + className + "Type");
+render("    {");
+_.each(fields, function(f, i) {
+    var comma = (i < fields.length - 1) ? "," : "";
+    render("        " + f.Name + " = " + i + comma);
+});
+render("    }");
+sjs```
+
+    public static class {{sanitizeClassName .Local.Type.Name}}TypeExtensions
+    {
+        public static string ToDisplayString(this {{sanitizeClassName .Local.Type.Name}}Type type)
+        {
+            return type switch
+            {
+                {{range .Local.Type.Fields}}
+                {{sanitizeClassName $.Local.Type.Name}}Type.{{.Name}} => "{{.DisplayName}}",
+                {{- end}}
+                _ => throw new ArgumentOutOfRangeException(nameof(type)),
+            };
+        }
+    }
+}

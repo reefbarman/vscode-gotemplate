@@ -12,16 +12,16 @@
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.shell</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.shell</string>
 		</dict>
 	</array>
 	<key>scopeName</key>
 	<string>source.goshell</string>
 	<key>uuid</key>
-    <string>3cc4c606-32f6-25d9-4a40-9a566ef97a04</string>
+	<string>3cc4c606-32f6-25d9-4a40-9a566ef97a04</string>
 </dict>
 </plist>

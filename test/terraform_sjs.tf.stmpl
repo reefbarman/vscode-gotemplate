@@ -1,0 +1,27 @@
+{{- recurse 1 -}}
+
+```sjs
+var resources = context.Local.Resources || [];
+_.each(resources, function(r) {
+    render('resource "' + r.TerraformType + '" "' + r.Name.toLowerCase() + '" {');
+    _.each(r.Fields, function(f) {
+        render('  ' + f.Name + ' = ' + JSON.stringify(f.DefaultValue || ""));
+    });
+    render('}');
+    render('');
+});
+sjs```
+
+locals {
+  {{range .Local.Resources}}
+  {{sanitizeLocalName .Name}}_id = {{.TerraformType}}.{{lower .Name}}.id
+  {{- end}}
+}
+
+output "resource_ids" {
+  value = {
+    {{range .Local.Resources}}
+    {{lower .Name}} = local.{{sanitizeLocalName .Name}}_id
+    {{- end}}
+  }
+}

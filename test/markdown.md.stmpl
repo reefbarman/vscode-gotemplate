@@ -1,0 +1,41 @@
+# {{.Global.Config.PackageName}} SDK
+
+{{- templateComments .Local.Description nil nil 0 false "markdown"}}
+
+## Installation
+
+```bash
+pip install {{lower .Global.Config.PackageName}}
+```
+
+## Quick Start
+
+```python
+from {{lower .Global.Config.PackageName}} import {{sanitizeClassName .Local.SDKName}}
+
+sdk = {{sanitizeClassName .Local.SDKName}}()
+result = sdk.list_items(page=1, limit={{ default 25 .Local.DefaultLimit }})
+```
+
+## Available Operations
+
+{{range .Local.Operations}}
+### `{{.Name}}`
+
+{{first .Comments}}
+
+| Parameter | Type | Required |
+|-----------|------|----------|
+{{range .Parameters}}| `{{.Name}}` | `{{sanitizeType .Type false false nil}}` | {{if .Required}}Yes{{else}}No{{end}} |
+{{end}}
+{{end}}
+
+## Configuration
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `base_url` | `{{.Global.Config.BaseURL}}` | API base URL |
+| `timeout` | `{{ default 30 .Global.Config.Timeout }}` | Request timeout (seconds) |
+| `retries` | `{{ default 3 .Global.Config.Retries }}` | Retry attempts |
+
+> **Note:** Version {{ .Global.Config.Version }} introduced {{ len .Local.Operations }} new operations.

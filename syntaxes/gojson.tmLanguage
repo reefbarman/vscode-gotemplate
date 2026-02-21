@@ -7,16 +7,16 @@
 		<string>gojson</string>
 	</array>
 	<key>name</key>
-	<string>GoSublime: JSON</string>
+	<string>GoTPL: JSON</string>
 	<key>patterns</key>
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.json</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.json</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

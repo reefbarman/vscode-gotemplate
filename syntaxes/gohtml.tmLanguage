@@ -7,16 +7,16 @@
 		<string>gohtml</string>
 	</array>
 	<key>name</key>
-	<string>GoSublime: HTML</string>
+	<string>GoTPL: HTML</string>
 	<key>patterns</key>
 	<array>
 		<dict>
 			<key>include</key>
-			<string>text.html.basic</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>text.html.basic</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

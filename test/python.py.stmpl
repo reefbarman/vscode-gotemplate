@@ -1,0 +1,34 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+{{- addImport ".basesdk" "BaseSDK" -}}
+
+from typing import Optional, List
+import requests
+
+
+class {{$className}}(BaseSDK):
+    """SDK for {{.Local.Type.Name}}."""
+
+    def __init__(self, base_url: str = "{{.Global.Config.BaseURL}}"):
+        super().__init__(base_url=base_url)
+        self.timeout = {{ default 30 .Local.Timeout }}
+
+    def list_items(self, page: int = 1, limit: int = {{ default 25 .Local.DefaultLimit }}) -> List[dict]:
+        """List items with pagination."""
+        response = requests.get(
+            f"{self.base_url}/items",
+            params={"page": page, "limit": limit},
+            timeout=self.timeout,
+        )
+        response.raise_for_status()
+        return response.json()
+
+    {{range .Local.Operations}}
+    def {{lower .Name}}(self{{range .Parameters}}, {{lower .Name}}: {{sanitizeType .Type false false .OutputLocation}}{{end}}) -> {{sanitizeType .ReturnType false false .OutputLocation}}:
+        {{- templateComments .Comments 2}}
+        response = requests.{{lower .Method}}(
+            f"{self.base_url}{{.Path}}",
+            timeout=self.timeout,
+        )
+        return response.json()
+    {{end}}

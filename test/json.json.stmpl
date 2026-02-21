@@ -1,0 +1,24 @@
+{
+  "name": "{{ lower .Global.Config.PackageName }}",
+  "version": "{{ .Global.Config.Version }}",
+  "description": "{{ first .Local.Description }}",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    {{range $i, $dep := .Local.Dependencies}}
+    {{if $i}},{{end}}
+    "{{ $dep.Name }}": "{{ $dep.Version }}"
+    {{- end}}
+  },
+  "devDependencies": {
+    "typescript": "^{{ default "5.0.0" .Local.TSVersion }}",
+    "jest": "^{{ default "29.0.0" .Local.JestVersion }}"
+  },
+  "author": "{{ .Global.Config.Author }}",
+  "license": "{{ default "MIT" .Global.Config.License }}"
+}

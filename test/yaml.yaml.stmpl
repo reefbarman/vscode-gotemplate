@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ lower .Global.Config.PackageName }}-config
+  namespace: {{ default "default" .Local.Namespace }}
+  labels:
+    app: {{ lower .Global.Config.PackageName }}
+    version: "{{ .Global.Config.Version }}"
+data:
+  BASE_URL: "{{ .Global.Config.BaseURL }}"
+  TIMEOUT: "{{ default 30 .Global.Config.Timeout }}"
+  RETRIES: "{{ default 3 .Global.Config.Retries }}"
+  {{range .Local.ConfigEntries}}
+  {{ .Key }}: "{{ .Value }}"
+  {{- end}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ lower .Global.Config.PackageName }}
+spec:
+  replicas: {{ default 1 .Local.Replicas }}
+  selector:
+    matchLabels:
+      app: {{ lower .Global.Config.PackageName }}
+  template:
+    spec:
+      containers:
+        - name: {{ lower .Global.Config.PackageName }}
+          image: "{{ .Global.Config.Registry }}/{{ lower .Global.Config.PackageName }}:{{ .Global.Config.Version }}"
+          ports:
+            - containerPort: {{ default 8080 .Local.Port }}
+          env:
+            {{range .Local.EnvVars}}
+            - name: {{ .Name }}
+              value: "{{ .Value }}"
+            {{- end}}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ .Global.Config.PackageName }} - {{ .Local.PageTitle }}</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>{{ .Global.Config.PackageName }}</h1>
+        <nav>
+            {{range .Local.NavItems}}
+            <a href="{{ .URL }}">{{ .Label }}</a>
+            {{end}}
+        </nav>
+    </header>
+
+    <main>
+        {{ if .Local.ShowBanner }}
+        <div class="banner">
+            <p>{{ .Local.BannerText }}</p>
+        </div>
+        {{ end }}
+
+        <ul>
+            {{range .Local.Items}}
+            <li data-id="{{ .ID }}">
+                <strong>{{ .Name }}</strong>
+                <span>{{ default "N/A" .Description }}</span>
+            </li>
+            {{end}}
+        </ul>
+    </main>
+
+    <footer>
+        <p>Version {{ .Global.Config.Version }} | {{ len .Local.Items }} items</p>
+    </footer>
+</body>
+</html>

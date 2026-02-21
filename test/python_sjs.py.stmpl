@@ -1,0 +1,35 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+```sjs
+var fields = context.Local.Type.Fields || [];
+var initParams = [];
+_.each(fields, function(f) {
+    initParams.push(f.Name.toLowerCase() + ": Optional[str] = None");
+});
+
+render("class " + context.Local.Type.Name + ":");
+render('    """Auto-generated model."""');
+render("");
+render("    def __init__(self, " + initParams.join(", ") + "):");
+_.each(fields, function(f) {
+    render("        self." + f.Name.toLowerCase() + " = " + f.Name.toLowerCase());
+});
+
+console.log("Generated model with " + fields.length + " fields");
+sjs```
+
+    def to_dict(self) -> dict:
+        return {
+            {{range .Local.Type.Fields}}
+            "{{.JSONName}}": self.{{lower .Name}},
+            {{- end}}
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "{{$className}}":
+        return cls(
+            {{range .Local.Type.Fields}}
+            {{lower .Name}}=data.get("{{.JSONName}}"),
+            {{- end}}
+        )

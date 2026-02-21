@@ -1,0 +1,35 @@
+{{- recurse 1 -}}
+{{- $resourceName := sanitizeResourceName .Global.Config.PackageName .Local.Resource.Name -}}
+
+terraform {
+  required_providers {
+    {{lower .Global.Config.PackageName}} = {
+      source  = "registry.terraform.io/{{lower .Global.Config.PackageName}}/{{lower .Global.Config.PackageName}}"
+      version = "~> {{.Global.Config.Version}}"
+    }
+  }
+}
+
+resource "{{$resourceName}}" "example" {
+  {{range .Local.Resource.Fields}}
+  {{.Name}} = {{if eq (sanitizeType .Type false false nil) "string"}}"{{default "" .DefaultValue}}"{{else}}{{default "null" .DefaultValue}}{{end}}
+  {{- end}}
+}
+
+output "{{sanitizeLocalName .Local.Resource.Name}}_id" {
+  description = "The ID of the {{.Local.Resource.Name}}"
+  value       = {{$resourceName}}.example.id
+}
+
+variable "config" {
+  type = object({
+    {{range .Local.Resource.Fields}}
+    {{.Name}} = {{sanitizeType .Type false false nil}}
+    {{- end}}
+  })
+  default = {
+    {{range .Local.Resource.Fields}}
+    {{.Name}} = {{default "null" .DefaultValue}}
+    {{- end}}
+  }
+}

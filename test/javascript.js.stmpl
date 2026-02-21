@@ -1,0 +1,24 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+const {{ $className }} = {
+  baseUrl: "{{ .Global.Config.BaseURL }}",
+  timeout: {{ default 30000 .Local.Timeout }},
+
+  async list(page = 1, limit = {{ default 25 .Local.DefaultLimit }}) {
+    const url = `${this.baseUrl}/items?page=${page}&limit=${limit}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return response.json();
+  },
+
+  {{range .Local.Operations}}
+  async {{.Name}}({{range $i, $p := .Parameters}}{{if $i}}, {{end}}{{$p.Name}}{{end}}) {
+    return fetch(`${this.baseUrl}{{.Path}}`).then(r => r.json());
+  },
+  {{end}}
+};
+
+module.exports = {{ $className }};

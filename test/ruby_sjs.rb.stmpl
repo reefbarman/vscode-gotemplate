@@ -1,0 +1,33 @@
+{{- recurse 1 -}}
+
+# typed: true
+# frozen_string_literal: true
+
+module {{.Global.Config.PackageName}}
+
+```sjs
+var fields = context.Local.Type.Fields || [];
+var className = context.Local.Type.Name;
+render("  class " + className);
+render("    extend T::Sig");
+render("");
+_.each(fields, function(f) {
+    render("    sig { returns(" + f.RubyType + ") }");
+    render("    attr_reader :" + f.Name.toLowerCase());
+    render("");
+});
+render("  end");
+sjs```
+
+  class {{sanitizeClassName .Local.Type.Name}}Collection
+    include Enumerable
+
+    def initialize(items = [])
+      @items = items
+    end
+
+    def each(&block)
+      @items.each(&block)
+    end
+  end
+end

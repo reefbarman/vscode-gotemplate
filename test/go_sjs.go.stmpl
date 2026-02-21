@@ -1,0 +1,21 @@
+{{- recurse 1 -}}
+{{- addImport "fmt" -}}
+package main
+
+{{genImports}}
+
+```sjs
+var operations = context.Local.Operations || [];
+_.each(operations, function(op) {
+    render("func " + op.Name + "() error {");
+    render("\treturn nil");
+    render("}");
+    render("");
+});
+context.LocalComputed.OpCount = operations.length;
+console.log("Generated " + operations.length + " operations");
+sjs```
+
+func main() {
+	fmt.Println("Generated {{ len .Local.Operations }} operations")
+}

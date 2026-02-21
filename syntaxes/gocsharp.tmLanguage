@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>fileTypes</key>
+	<array>
+		<string>gocsharp</string>
+	</array>
+	<key>name</key>
+	<string>GoTPL: C#</string>
+	<key>patterns</key>
+	<array>
+		<dict>
+			<key>include</key>
+			<string>source.gotemplate</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>source.cs</string>
+		</dict>
+	</array>
+	<key>scopeName</key>
+	<string>source.gocsharp</string>
+	<key>uuid</key>
+	<string>2aa66d55-12e7-44bb-bc0b-5566d2a06080</string>
+</dict>
+</plist>

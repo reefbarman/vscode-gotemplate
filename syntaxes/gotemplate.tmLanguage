@@ -47,19 +47,31 @@
 				</dict>
 				<dict>
 					<key>match</key>
+					<string>\b\d+(\.\d+)?\b</string>
+					<key>name</key>
+					<string>constant.numeric.gotemplate</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>\b(true|false)\b</string>
+					<key>name</key>
+					<string>constant.language.boolean.gotemplate</string>
+				</dict>
+				<dict>
+					<key>match</key>
 					<string>[.$][\w]*</string>
 					<key>name</key>
 					<string>variable.other.gotemplate</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(if|else|range|template|with|end|nil|with|define|block)\b</string>
+					<string>\b(if|else|range|template|with|end|nil|define|block)\b</string>
 					<key>name</key>
 					<string>keyword.control.gotemplate</string>
 				</dict>
 				<dict>
 					<key>match</key>
-					<string>\b(and|call|html|index|js|len|not|or|print|printf|println|urlquery|eq|ne|lt|le|gt|ge)\b</string>
+					<string>\b(and|call|html|index|js|len|not|or|print|printf|println|urlquery|eq|ne|lt|le|gt|ge|dict|list|include|tpl|default|empty|required|indent|nindent|trim|contains|hasPrefix|hasSuffix|lower|upper|title|replace|toJson|fromJson|toYaml|fromYaml|keys|values|merge|hasKey|first|last|slice|concat|add|sub|mul|div|mod|int|int64|float64|toString|ternary|fail|b64enc|b64dec|recurse|templateFile|templateString|templateComments|templateStringInput)\b</string>
 					<key>name</key>
 					<string>support.function.builtin.gotemplate</string>
 				</dict>
@@ -136,6 +148,37 @@
 							<string>#string_placeholder</string>
 						</dict>
 					</array>
+				</dict>
+			</array>
+		</dict>
+		<dict>
+			<key>begin</key>
+			<string>```sjs\s*$</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.section.embedded.begin.sjs.gotemplate</string>
+				</dict>
+			</dict>
+			<key>end</key>
+			<string>^sjs```</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.section.embedded.end.sjs.gotemplate</string>
+				</dict>
+			</dict>
+			<key>name</key>
+			<string>meta.embedded.block.sjs.gotemplate</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>source.js</string>
 				</dict>
 			</array>
 		</dict>

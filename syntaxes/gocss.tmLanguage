@@ -7,16 +7,16 @@
 		<string>gocss</string>
 	</array>
 	<key>name</key>
-	<string>GoTPL: css</string>
+	<string>GoTPL: CSS</string>
 	<key>patterns</key>
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.css</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.css</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

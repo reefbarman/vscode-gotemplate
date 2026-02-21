@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appName>{{.Global.Config.PackageName}}</appName>
+    <version>{{.Global.Config.Version}}</version>
+
+```sjs
+var endpoints = context.Local.Endpoints || [];
+render("    <endpoints>");
+_.each(endpoints, function(ep) {
+    render('        <endpoint name="' + ep.Name + '" method="' + ep.Method + '" path="' + ep.Path + '" />');
+});
+render("    </endpoints>");
+sjs```
+
+    <settings>
+        {{range .Local.Settings}}
+        <setting key="{{.Key}}" value="{{default "" .Value}}" />
+        {{- end}}
+    </settings>
+</configuration>

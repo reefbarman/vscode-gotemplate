@@ -1,0 +1,41 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+<?php
+
+namespace {{.Global.Config.PackageName}}\Models;
+
+use JsonSerializable;
+
+class {{$className}} implements JsonSerializable
+{
+    {{range .Local.Type.Fields}}
+    private {{sanitizeType .Type false false .OutputLocation}} ${{lower .Name}};
+    {{end}}
+
+    public function __construct(
+        {{range $i, $f := .Local.Type.Fields}}
+        {{sanitizeType $f.Type false false $f.OutputLocation}} ${{lower $f.Name}}{{if not (eq $i (sub (len $.Local.Type.Fields) 1))}},{{end}}
+        {{end}}
+    ) {
+        {{range .Local.Type.Fields}}
+        $this->{{lower .Name}} = ${{lower .Name}};
+        {{- end}}
+    }
+
+    {{range .Local.Type.Fields}}
+    public function get{{sanitizeClassName .Name}}(): {{sanitizeType .Type false false .OutputLocation}}
+    {
+        return $this->{{lower .Name}};
+    }
+    {{end}}
+
+    public function jsonSerialize(): array
+    {
+        return [
+            {{range .Local.Type.Fields}}
+            '{{.JSONName}}' => $this->{{lower .Name}},
+            {{- end}}
+        ];
+    }
+}

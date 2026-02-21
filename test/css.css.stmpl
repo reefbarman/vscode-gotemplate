@@ -1,0 +1,32 @@
+/* Generated styles for {{ .Global.Config.PackageName }} */
+
+:root {
+  --primary-color: {{ default "#007bff" .Local.PrimaryColor }};
+  --font-size: {{ default "16px" .Local.FontSize }};
+  --max-width: {{ default "1200px" .Local.MaxWidth }};
+}
+
+.{{ lower .Global.Config.PackageName }}-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: {{ default "1rem" .Local.Padding }};
+  font-size: var(--font-size);
+}
+
+{{range .Local.Components}}
+.{{ lower .Name }} {
+  display: {{ default "block" .Display }};
+  {{- if .BackgroundColor }}
+  background-color: {{ .BackgroundColor }};
+  {{- end }}
+  {{- if .Padding }}
+  padding: {{ .Padding }};
+  {{- end }}
+}
+{{end}}
+
+@media (max-width: {{ default "768px" .Local.BreakpointMobile }}) {
+  .{{ lower .Global.Config.PackageName }}-container {
+    padding: {{ default "0.5rem" .Local.MobilePadding }};
+  }
+}

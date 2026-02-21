@@ -1,0 +1,36 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+{{- $namespace := getScopeNamespace "models" -}}
+
+#nullable enable
+namespace {{$namespace}}
+{
+    using System;
+    using System.Text.Json.Serialization;
+    using System.Collections.Generic;
+
+    public class {{$className}}
+    {
+        {{range .Local.Type.Fields}}
+        [JsonPropertyName("{{.JSONName}}")]
+        public {{sanitizeType .Type false false .OutputLocation}}{{if not .Required}}?{{end}} {{sanitizeClassName .Name}} { get; set; }
+        {{end}}
+
+        public {{$className}}({{range $i, $f := .Local.Type.Fields}}{{if $i}}, {{end}}{{sanitizeType $f.Type false false $f.OutputLocation}} {{lower $f.Name}}{{end}})
+        {
+            {{range .Local.Type.Fields}}
+            {{sanitizeClassName .Name}} = {{lower .Name}};
+            {{- end}}
+        }
+
+        public bool IsValid()
+        {
+            {{- range .Local.Type.Fields}}
+            {{- if .Required}}
+            if ({{sanitizeClassName .Name}} == null) return false;
+            {{- end}}
+            {{- end}}
+            return true;
+        }
+    }
+}

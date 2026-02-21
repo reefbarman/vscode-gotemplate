@@ -1,0 +1,84 @@
+{{/* Test: Enhanced gotemplate features */}}
+
+{{/* === Number literals === */}}
+{{ $count := 42 }}
+{{ $ratio := 3.14 }}
+{{ $zero := 0 }}
+
+{{/* === Boolean literals === */}}
+{{ $yes := true }}
+{{ $no := false }}
+{{ if and $yes (not $no) }}enabled{{ end }}
+
+{{/* === Expanded built-in functions === */}}
+
+{{/* Sprig-style data structures */}}
+{{ $m := dict "name" "test" "version" "1.0" }}
+{{ $l := list "alpha" "beta" "gamma" }}
+
+{{/* Defaults and validation */}}
+{{ $val := default "fallback" .MaybeNil }}
+{{ $ok := empty .Field }}
+{{ $req := required "field is required" .Field }}
+
+{{/* String manipulation */}}
+{{ lower "HELLO" }}
+{{ upper "hello" }}
+{{ title "hello world" }}
+{{ trim "  spaces  " }}
+{{ replace "old" "new" "old text" }}
+{{ contains "sub" "substring" }}
+{{ hasPrefix "pre" "prefix" }}
+{{ hasSuffix "fix" "suffix" }}
+
+{{/* Indentation */}}
+{{ indent 4 "text" }}
+{{ nindent 4 "text" }}
+
+{{/* Serialization */}}
+{{ toJson .Data }}
+{{ fromJson .JsonString }}
+{{ toYaml .Config }}
+{{ fromYaml .YamlString }}
+
+{{/* Collections */}}
+{{ keys .Map }}
+{{ values .Map }}
+{{ merge .Base .Override }}
+{{ hasKey .Map "key" }}
+{{ first .Items }}
+{{ last .Items }}
+{{ slice .Items 1 3 }}
+{{ concat .List1 .List2 }}
+
+{{/* Math */}}
+{{ add 1 2 }}
+{{ sub 10 3 }}
+{{ mul 4 5 }}
+{{ div 20 4 }}
+{{ mod 10 3 }}
+
+{{/* Type conversion */}}
+{{ int "42" }}
+{{ int64 "9999999999" }}
+{{ float64 "3.14" }}
+{{ toString 42 }}
+
+{{/* Encoding */}}
+{{ b64enc "hello world" }}
+{{ b64dec "aGVsbG8gd29ybGQ=" }}
+
+{{/* Control */}}
+{{ ternary "yes" "no" true }}
+{{ fail "something went wrong" }}
+
+{{/* Easytemplate */}}
+{{ recurse 2 }}
+{{ templateString "partial.stmpl" .Data }}
+{{ templateComments .Comments 1 }}
+{{ templateFile "path/to/file.stmpl" }}
+{{ templateStringInput "name" "Hello {{.Name}}" .Data }}
+
+{{/* Pipe chains */}}
+{{ .Name | lower | trim | printf "name=%s" }}
+{{ .Count | int | add 1 | toString }}

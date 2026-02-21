@@ -2,7 +2,7 @@
     "name": "gotemplate",
     "displayName": "gotemplate-syntax",
     "description": "Language support for go text/template",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "publisher": "casualjim",
     "repository": {
         "type": "git",
@@ -26,7 +26,8 @@
                     ".gots",
                     ".ts.tmpl",
                     ".ts.tpl",
-                    ".ts.gotmpl"
+                    ".ts.gotmpl",
+                    ".ts.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -40,7 +41,8 @@
                     ".gojs",
                     ".js.tmpl",
                     ".js.tpl",
-                    ".js.gotmpl"
+                    ".js.gotmpl",
+                    ".js.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -54,7 +56,8 @@
                     ".goR",
                     ".R.tmpl",
                     ".R.tpl",
-                    ".R.gotmpl"
+                    ".R.gotmpl",
+                    ".R.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -68,7 +71,8 @@
                     ".godockerfile",
                     ".Dockerfile.tmpl",
                     ".Dockerfile.tpl",
-                    ".Dockerfile.gotmpl"
+                    ".Dockerfile.gotmpl",
+                    ".Dockerfile.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -80,13 +84,17 @@
                     "goshellscript"
                 ],
                 "extensions": [
-                    ".gosh"
+                    ".gosh",
+                    ".sh.tmpl",
+                    ".sh.tpl",
+                    ".sh.gotmpl",
+                    ".sh.stmpl"
                 ],
                 "filenamePatterns": [
-                    "**/*.{sh,bash,fish,zsh}.{tpl,tmpl,gotmpl}",
-                    "**/{.,dot_}bash{_login,_logout,_profile,rc}.{tpl,tmpl,gotmpl}",
-                    "**/{.,dot_}z{login,logout,profile,shenv,shrc}.{tpl,tmpl,gotmpl}",
-                    "**/config.fish.{tpl,tmpl,gotmpl}"
+                    "**/*.{sh,bash,fish,zsh}.{tpl,tmpl,gotmpl,stmpl}",
+                    "**/{.,dot_}bash{_login,_logout,_profile,rc}.{tpl,tmpl,gotmpl,stmpl}",
+                    "**/{.,dot_}z{login,logout,profile,shenv,shrc}.{tpl,tmpl,gotmpl,stmpl}",
+                    "**/config.fish.{tpl,tmpl,gotmpl,stmpl}"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -100,7 +108,8 @@
                     ".gophp",
                     ".php.tmpl",
                     ".php.tpl",
-                    ".php.gotmpl"
+                    ".php.gotmpl",
+                    ".php.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -114,7 +123,8 @@
                     ".gojava",
                     ".java.tmpl",
                     ".java.tpl",
-                    ".java.gotmpl"
+                    ".java.gotmpl",
+                    ".java.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -127,7 +137,9 @@
                 "extensions": [
                     ".gogo",
                     ".go.tmpl",
-                    ".go.tpl"
+                    ".go.tpl",
+                    ".go.gotmpl",
+                    ".go.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -140,7 +152,8 @@
                 "extensions": [
                     ".gotmpl",
                     ".tmpl",
-                    ".tpl"
+                    ".tpl",
+                    ".stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -151,11 +164,11 @@
                     "gohtml"
                 ],
                 "extensions": [
-                    ".html",
                     ".gohtml",
                     ".html.tmpl",
                     ".html.tpl",
-                    ".html.gotmpl"
+                    ".html.gotmpl",
+                    ".html.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -170,7 +183,10 @@
                     ".yaml.tpl",
                     ".yml.tmpl",
                     ".yaml.tmpl",
-                    ".yaml.gotmpl"
+                    ".yaml.gotmpl",
+                    ".yml.gotmpl",
+                    ".yml.stmpl",
+                    ".yaml.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
@@ -183,21 +199,113 @@
                 "extensions": [
                     ".json.tpl",
                     ".json.tmpl",
-                    ".json.gotmpl"
+                    ".json.gotmpl",
+                    ".json.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             },
             {
                 "id": "gocss",
                 "aliases": [
-                    "Golang css Template",
+                    "Golang CSS Template",
                     "gocss"
                 ],
                 "extensions": [
-                    ".css",
                     ".gocss",
                     ".css.tmpl",
-                    ".css.tpl"
+                    ".css.tpl",
+                    ".css.gotmpl",
+                    ".css.stmpl"
+                ],
+                "configuration": "./gotemplate.configuration.json"
+            },
+            {
+                "id": "gopython",
+                "aliases": [
+                    "Golang Python Template",
+                    "gopython"
+                ],
+                "extensions": [
+                    ".gopython",
+                    ".py.tmpl",
+                    ".py.tpl",
+                    ".py.gotmpl",
+                    ".py.stmpl"
+                ],
+                "configuration": "./gotemplate.configuration.json"
+            },
+            {
+                "id": "gocsharp",
+                "aliases": [
+                    "Golang C# Template",
+                    "gocsharp"
+                ],
+                "extensions": [
+                    ".gocsharp",
+                    ".cs.tmpl",
+                    ".cs.tpl",
+                    ".cs.gotmpl",
+                    ".cs.stmpl"
+                ],
+                "configuration": "./gotemplate.configuration.json"
+            },
+            {
+                "id": "goruby",
+                "aliases": [
+                    "Golang Ruby Template",
+                    "goruby"
+                ],
+                "extensions": [
+                    ".goruby",
+                    ".rb.tmpl",
+                    ".rb.tpl",
+                    ".rb.gotmpl",
+                    ".rb.stmpl"
+                ],
+                "configuration": "./gotemplate.configuration.json"
+            },
+            {
+                "id": "goterraform",
+                "aliases": [
+                    "Golang Terraform Template",
+                    "goterraform"
+                ],
+                "extensions": [
+                    ".goterraform",
+                    ".tf.tmpl",
+                    ".tf.tpl",
+                    ".tf.gotmpl",
+                    ".tf.stmpl"
+                ],
+                "configuration": "./gotemplate.configuration.json"
+            },
+            {
+                "id": "gomarkdown",
+                "aliases": [
+                    "Golang Markdown Template",
+                    "gomarkdown"
+                ],
+                "extensions": [
+                    ".gomarkdown",
+                    ".md.tmpl",
+                    ".md.tpl",
+                    ".md.gotmpl",
+                    ".md.stmpl"
+                ],
+                "configuration": "./gotemplate.configuration.json"
+            },
+            {
+                "id": "goxml",
+                "aliases": [
+                    "Golang XML Template",
+                    "goxml"
+                ],
+                "extensions": [
+                    ".goxml",
+                    ".xml.tmpl",
+                    ".xml.tpl",
+                    ".xml.gotmpl",
+                    ".xml.stmpl"
                 ],
                 "configuration": "./gotemplate.configuration.json"
             }
@@ -267,6 +375,36 @@
                 "language": "gocss",
                 "scopeName": "source.gocss",
                 "path": "./syntaxes/gocss.tmLanguage"
+            },
+            {
+                "language": "gopython",
+                "scopeName": "source.gopython",
+                "path": "./syntaxes/gopython.tmLanguage"
+            },
+            {
+                "language": "gocsharp",
+                "scopeName": "source.gocsharp",
+                "path": "./syntaxes/gocsharp.tmLanguage"
+            },
+            {
+                "language": "goruby",
+                "scopeName": "source.goruby",
+                "path": "./syntaxes/goruby.tmLanguage"
+            },
+            {
+                "language": "goterraform",
+                "scopeName": "source.goterraform",
+                "path": "./syntaxes/goterraform.tmLanguage"
+            },
+            {
+                "language": "gomarkdown",
+                "scopeName": "source.gomarkdown",
+                "path": "./syntaxes/gomarkdown.tmLanguage"
+            },
+            {
+                "language": "goxml",
+                "scopeName": "source.goxml",
+                "path": "./syntaxes/goxml.tmLanguage"
             }
         ]
     }

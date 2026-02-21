@@ -7,16 +7,16 @@
 		<string>goR</string>
 	</array>
 	<key>name</key>
-	<string>GoTPL: r</string>
+	<string>GoTPL: R</string>
 	<key>patterns</key>
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.r</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.r</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

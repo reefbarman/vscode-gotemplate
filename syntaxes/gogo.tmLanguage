@@ -12,11 +12,11 @@
 	<array>
 		<dict>
 			<key>include</key>
-			<string>source.go</string>
+			<string>source.gotemplate</string>
 		</dict>
 		<dict>
 			<key>include</key>
-			<string>source.gotemplate</string>
+			<string>source.go</string>
 		</dict>
 	</array>
 	<key>scopeName</key>

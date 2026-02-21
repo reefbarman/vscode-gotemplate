@@ -1,0 +1,22 @@
+{{- recurse 1 -}}
+
+```sjs
+var ops = context.Local.Operations || [];
+_.each(ops, function(op) {
+    render("/**");
+    render(" * " + op.Description);
+    render(" */");
+    render("async function " + op.Name + "() {");
+    render("  return fetch('" + op.Path + "').then(r => r.json());");
+    render("}");
+    render("");
+});
+sjs```
+
+const SDK = {
+  {{range .Local.Operations}}
+  {{.Name}},
+  {{end}}
+};
+
+module.exports = SDK;

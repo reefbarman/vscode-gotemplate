@@ -1,0 +1,44 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+# typed: true
+# frozen_string_literal: true
+
+module {{.Global.Config.PackageName}}
+  class {{$className}}
+    {{range .Local.Type.Fields}}
+    attr_accessor :{{lower .Name}}
+    {{- end}}
+
+    def initialize({{range $i, $f := .Local.Type.Fields}}{{if $i}}, {{end}}{{lower $f.Name}}: nil{{end}})
+      {{range .Local.Type.Fields}}
+      @{{lower .Name}} = {{lower .Name}}
+      {{- end}}
+    end
+
+    def to_hash
+      {
+        {{range .Local.Type.Fields}}
+        '{{.JSONName}}' => @{{lower .Name}},
+        {{- end}}
+      }
+    end
+
+    def self.from_hash(hash)
+      new(
+        {{range .Local.Type.Fields}}
+        {{lower .Name}}: hash['{{.JSONName}}'],
+        {{- end}}
+      )
+    end
+
+    def valid?
+      {{- range .Local.Type.Fields}}
+      {{- if .Required}}
+      return false if @{{lower .Name}}.nil?
+      {{- end}}
+      {{- end}}
+      true
+    end
+  end
+end

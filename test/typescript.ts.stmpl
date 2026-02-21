@@ -1,0 +1,33 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+export interface {{$className}}Config {
+  baseUrl: string;
+  timeout?: number;
+  retries?: number;
+}
+
+export class {{$className}} {
+  private config: {{$className}}Config;
+
+  constructor(config: {{$className}}Config) {
+    this.config = {
+      timeout: {{ default 30 .Local.DefaultTimeout }},
+      retries: {{ default 3 .Local.DefaultRetries }},
+      ...config,
+    };
+  }
+
+  async list(page: number = 1, limit: number = {{ default 25 .Local.DefaultLimit }}): Promise<any[]> {
+    const url = `${this.config.baseUrl}/items?page=${page}&limit=${limit}`;
+    const response = await fetch(url);
+    return response.json();
+  }
+
+  {{range .Local.Operations}}
+  async {{.Name}}({{range $i, $p := .Parameters}}{{if $i}}, {{end}}{{$p.Name}}: {{sanitizeType $p.Type false false $p.OutputLocation}}{{end}}): Promise<{{sanitizeType .ReturnType false false .OutputLocation}}> {
+    const response = await fetch(`${this.config.baseUrl}{{.Path}}`);
+    return response.json();
+  }
+  {{end}}
+}

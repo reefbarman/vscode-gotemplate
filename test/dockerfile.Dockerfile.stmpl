@@ -1,0 +1,24 @@
+FROM {{ default "golang" .Local.BaseImage }}:{{ default "1.21" .Local.BaseVersion }}-alpine AS builder
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -o /bin/{{ lower .Global.Config.PackageName }} ./cmd/{{ lower .Global.Config.PackageName }}
+
+FROM alpine:{{ default "3.18" .Local.AlpineVersion }}
+
+RUN apk --no-cache add ca-certificates
+
+COPY --from=builder /bin/{{ lower .Global.Config.PackageName }} /usr/local/bin/
+
+{{range .Local.EnvVars}}
+ENV {{ .Name }}={{ default "" .Value }}
+{{- end}}
+
+EXPOSE {{ default 8080 .Local.Port }}
+
+ENTRYPOINT ["{{ lower .Global.Config.PackageName }}"]
+CMD ["serve", "--port", "{{ default 8080 .Local.Port }}"]

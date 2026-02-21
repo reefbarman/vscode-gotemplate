@@ -1,0 +1,20 @@
+{{- recurse 1 -}}
+
+<?php
+
+namespace {{.Global.Config.PackageName}}\Enums;
+
+```sjs
+var enumValues = context.Local.Type.Enum.Values || [];
+render("enum " + context.Local.Type.Name + ": string");
+render("{");
+_.each(enumValues, function(v) {
+    render("    case " + v.Name + " = '" + v.Value + "';");
+});
+render("}");
+sjs```
+
+function parse{{sanitizeClassName .Local.Type.Name}}(string $value): {{sanitizeClassName .Local.Type.Name}}
+{
+    return {{sanitizeClassName .Local.Type.Name}}::from($value);
+}

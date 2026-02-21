@@ -1,0 +1,40 @@
+{{- recurse 1 -}}
+{{- $className := sanitizeClassName .Local.Type.Name -}}
+
+package {{.Global.Config.PackageName}}.models;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Objects;
+
+public class {{$className}} {
+    {{range .Local.Type.Fields}}
+    @JsonProperty("{{.JSONName}}")
+    private {{sanitizeType .Type false false .OutputLocation}} {{lower .Name}};
+    {{end}}
+
+    public {{$className}}() {}
+
+    public {{$className}}({{range $i, $f := .Local.Type.Fields}}{{if $i}}, {{end}}{{sanitizeType $f.Type false false $f.OutputLocation}} {{lower $f.Name}}{{end}}) {
+        {{range .Local.Type.Fields}}
+        this.{{lower .Name}} = {{lower .Name}};
+        {{- end}}
+    }
+
+    {{range .Local.Type.Fields}}
+    public {{sanitizeType .Type false false .OutputLocation}} get{{sanitizeClassName .Name}}() {
+        return this.{{lower .Name}};
+    }
+
+    public void set{{sanitizeClassName .Name}}({{sanitizeType .Type false false .OutputLocation}} {{lower .Name}}) {
+        this.{{lower .Name}} = {{lower .Name}};
+    }
+    {{end}}
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        {{$className}} that = ({{$className}}) o;
+        return {{range $i, $f := .Local.Type.Fields}}{{if $i}} && {{end}}Objects.equals({{lower $f.Name}}, that.{{lower $f.Name}}){{end}};
+    }
+}

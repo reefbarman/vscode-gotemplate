@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>{{.Global.Config.GroupID}}</groupId>
+    <artifactId>{{lower .Global.Config.PackageName}}</artifactId>
+    <version>{{.Global.Config.Version}}</version>
+    <packaging>jar</packaging>
+
+    <name>{{.Global.Config.PackageName}} SDK</name>
+    <description>{{first .Local.Description}}</description>
+
+    <properties>
+        <java.version>{{ default "11" .Global.Config.JavaVersion }}</java.version>
+    </properties>
+
+    <dependencies>
+        {{range .Local.Dependencies}}
+        <dependency>
+            <groupId>{{.GroupID}}</groupId>
+            <artifactId>{{.ArtifactID}}</artifactId>
+            <version>{{.Version}}</version>
+            {{- if not .Required}}
+            <optional>true</optional>
+            {{- end}}
+        </dependency>
+        {{- end}}
+    </dependencies>
+</project>

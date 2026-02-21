@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+```sjs
+var ops = context.Local.Operations || [];
+_.each(ops, function(op) {
+    render(op.Name.toLowerCase() + "() {");
+    render('    echo "Running ' + op.Name + '..."');
+    render('    curl -s -X ' + op.Method + ' "${BASE_URL}' + op.Path + '"');
+    render("}");
+    render("");
+});
+sjs```
+
+BASE_URL="{{ .Global.Config.BaseURL }}"
+
+echo "Available commands: {{ range $i, $op := .Local.Operations }}{{ if $i }}, {{ end }}{{ lower $op.Name }}{{ end }}"
+"${1:-help}"
